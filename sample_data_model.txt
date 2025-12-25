@@ -1,0 +1,33 @@
+Sample Data Model – Sales Data Warehouse
+
+Fact Table:
+FACT_SALES
+- sale_id (PK)
+- product_id (FK)
+- customer_id (FK)
+- date_id (FK)
+- quantity
+- total_amount
+
+Dimension Tables:
+DIM_PRODUCT
+- product_id (PK)
+- product_name
+- category
+- price
+
+DIM_CUSTOMER
+- customer_id (PK)
+- customer_name
+- region
+
+DIM_DATE
+- date_id (PK)
+- full_date
+- month
+- year
+
+Relationships:
+FACT_SALES.product_id  -> DIM_PRODUCT.product_id
+FACT_SALES.customer_id -> DIM_CUSTOMER.customer_id
+FACT_SALES.date_id     -> DIM_DATE.date_id
